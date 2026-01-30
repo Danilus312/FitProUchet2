@@ -1,0 +1,113 @@
+﻿<Window x:Class="FitProUchet.WPF.Views.DashboardWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="ФитПро-Учёт"
+        Height="700" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource MaterialDesignPaper}"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        ResizeMode="CanResizeWithGrip">
+
+	<Grid>
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="250"/>
+			<ColumnDefinition Width="*"/>
+		</Grid.ColumnDefinitions>
+
+		<!-- Боковое меню (Синяя панель) -->
+		<Border Grid.Column="0" Background="{DynamicResource PrimaryHueMidBrush}">
+			<StackPanel>
+				<!-- Логотип -->
+				<TextBlock Text="ФитПро-Учёт"
+                           FontSize="24"
+                           FontWeight="Bold"
+                           Foreground="White"
+                           HorizontalAlignment="Center"
+                           Margin="0,30,0,10"/>
+
+				<!-- Инфо о пользователе -->
+				<StackPanel Margin="0,0,0,30">
+					<TextBlock x:Name="UserNameText"
+                               Text="Пользователь"
+                               Foreground="White"
+                               FontWeight="SemiBold"
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,5"/>
+
+					<TextBlock x:Name="UserRoleText"
+                               Text="Роль"
+                               Foreground="{DynamicResource PrimaryHueLightBrush}"
+                               FontSize="12"
+                               HorizontalAlignment="Center"/>
+				</StackPanel>
+
+				<Separator Background="{DynamicResource PrimaryHueLightBrush}" Margin="20,0"/>
+
+				<!-- Меню навигации -->
+				<ListBox x:Name="MenuList"
+                         Background="Transparent"
+                         BorderThickness="0"
+                         Margin="0,20,0,0"
+                         SelectionChanged="MenuList_SelectionChanged">
+
+					<ListBox.ItemContainerStyle>
+						<Style TargetType="ListBoxItem">
+							<Setter Property="Padding" Value="25,15"/>
+							<Setter Property="Foreground" Value="White"/>
+							<Setter Property="FontSize" Value="14"/>
+							<Setter Property="Cursor" Value="Hand"/>
+							<Style.Triggers>
+								<Trigger Property="IsSelected" Value="True">
+									<Setter Property="Background" Value="{DynamicResource PrimaryHueDarkBrush}"/>
+									<Setter Property="FontWeight" Value="Bold"/>
+								</Trigger>
+								<Trigger Property="IsMouseOver" Value="True">
+									<Setter Property="Background" Value="{DynamicResource PrimaryHueLightBrush}"/>
+								</Trigger>
+							</Style.Triggers>
+						</Style>
+					</ListBox.ItemContainerStyle>
+
+					<!-- Пункты меню (Tag важен для кода!) -->
+					<ListBoxItem Content="🏠  Главная" Tag="Dashboard"/>
+					<ListBoxItem Content="👥  Клиенты" Tag="Clients"/>
+					<ListBoxItem Content="🏋️  Тренеры" Tag="Trainers"/>
+					<ListBoxItem Content="📅  Расписание" Tag="Schedule"/>
+					<ListBoxItem Content="💳  Оплаты" Tag="Payments"/>
+					<ListBoxItem Content="📊  Отчёты" Tag="Reports"/>
+				</ListBox>
+
+				<!-- Кнопка Выход -->
+				<Button Content="Выход"
+                        Margin="20,50,20,0"
+                        Style="{DynamicResource MaterialDesignOutlinedButton}"
+                        Foreground="White"
+                        BorderBrush="White"
+                        Click="LogoutButton_Click"/>
+			</StackPanel>
+		</Border>
+
+		<!-- Основная область контента -->
+		<Grid Grid.Column="1" Margin="30">
+			<Grid.RowDefinitions>
+				<RowDefinition Height="Auto"/>
+				<RowDefinition Height="*"/>
+			</Grid.RowDefinitions>
+
+			<!-- Заголовок страницы -->
+			<TextBlock x:Name="PageTitle"
+                       Grid.Row="0"
+                       Text="Главная"
+                       FontSize="32"
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource PrimaryHueMidBrush}"
+                       Margin="0,0,0,20"/>
+
+			<!-- Сюда подгружаются страницы -->
+			<Frame x:Name="ContentFrame"
+                   Grid.Row="1"
+                   NavigationUIVisibility="Hidden"/>
+		</Grid>
+	</Grid>
+</Window>
